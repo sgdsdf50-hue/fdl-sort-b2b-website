@@ -59,3 +59,45 @@
 .service-native-card p{margin:0;color:var(--muted)}
 @media(max-width:980px){.manual-native-grid,.service-native-grid{grid-template-columns:1fr}.flow-steps{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.flow-steps{grid-template-columns:1fr}}
+
+
+/* Mobile-only reliability and layout refinements (desktop styles unchanged) */
+@media (max-width: 980px) {
+  html, body { max-width: 100%; overflow-x: hidden; }
+  .container { width: min(100% - 32px, 720px); }
+  .nav { min-height: 68px; gap: 10px; }
+  .logo { min-width: 0; }
+  .hamburger { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; cursor: pointer; }
+  .mobile-panel { z-index: 100; max-height: calc(100dvh - 88px); overflow-y: auto; overscroll-behavior: contain; padding-bottom: max(18px, env(safe-area-inset-bottom)); }
+  .mobile-panel a { min-height: 44px; display: flex; align-items: center; }
+  .hero-grid, .image-split, .cta { min-width: 0; }
+  .card, .product-card, .manual-block, .native-info-card, .service-native-card { min-width: 0; }
+  .spec-table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .quote-form input, .quote-form textarea, .quote-form select { font-size: 16px; }
+  .btn, .tab-button, .lang-choice { min-height: 44px; }
+}
+@media (max-width: 640px) {
+  .container { width: calc(100% - 32px); }
+  .nav { min-height: 64px; }
+  .logo { gap: 8px; font-size: 15px; }
+  .logo-mark { width: 40px; height: 40px; flex: 0 0 40px; }
+  .mobile-panel { top: 64px; left: 0; right: 0; width: 100%; border-radius: 0 0 18px 18px; }
+  .hero h1 { font-size: clamp(2.25rem, 10vw, 3rem); line-height: 1.02; overflow-wrap: anywhere; }
+  .hero-actions .btn, .cta .btn { width: 100%; }
+  .section-title h2 { overflow-wrap: anywhere; }
+  .quick-spec, .card, .product-card, .manual-block, .native-info-card, .service-native-card { padding: 20px; }
+  .quote-form { padding: 18px; }
+  .floating-whatsapp { left: 16px; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); width: auto; max-width: 520px; margin: 0 auto; z-index: 95; }
+  .medal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 24px; }
+  .medal-card { min-width: 0; padding: 8px; }
+  .medal-card img { height: 112px; }
+  .video-container { margin: 24px auto 10px; border-radius: 10px; }
+  video { max-width: 100%; height: auto; }
+}
+@media (max-width: 360px) {
+  .container { width: calc(100% - 24px); }
+  .logo { font-size: 13px; }
+  .logo-mark { width: 36px; height: 36px; flex-basis: 36px; }
+  .medal-grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 2.15rem; }
+}
